@@ -2,8 +2,6 @@
 
 **Đề tài 2.8: MDP & Q-Learning**. Một nhân vật khám phá bản đồ lưới có kho báu, bẫy, tường và chuyển động nhiễu. Hai thuật toán chính tự cài đặt bằng Python: Value Iteration (Model-Based) và Q-Learning (Model-Free).
 
-Bản này được rút gọn từ `treasure_gridworld_project.zip`, giữ luật MDP, các thuật toán, bộ seed và kết quả gốc. Mã nguồn được chú thích tiếng Việt. Giao diện mới dùng nền xanh đen, điểm nhấn xanh ngọc và vàng; không thay đổi thuật toán hay kết quả thực nghiệm. Không cần database, nhập Word/TXT/Markdown hay giao diện quản lý lịch sử.
-
 ## 1. Cài đặt và chạy
 
 Giải nén ZIP, mở thư mục `Treasure_Gridworld_UI` trong VS Code. Dùng Python 3.10 trở lên (khuyến nghị 3.11 hoặc 3.12). Mở Terminal tại thư mục có `app.py`.
@@ -47,7 +45,7 @@ Nếu đã cài thư viện ở bản Clean, có thể chép các file giao di�
 ## 2. Bản đồ các file cần đọc
 
 | File | Nhiệm vụ | Mức cần hiểu |
-|---|---|---|
+| --- | --- | --- |
 | `treasure_gridworld/world.py` | Môi trường MDP, S/A/P/R, tạo bản đồ, nhiễu, va tường, terminal | Rất cao |
 | `treasure_gridworld/agents.py` | Value Iteration, Q-Learning, Random, Greedy, γ/α/ε | Rất cao |
 | `treasure_gridworld/evaluate.py` | Chạy một policy, log từng bước, Return, Discounted Return, Success Rate | Cao |
@@ -85,17 +83,17 @@ Thanh bên chứa cấu hình. Nhóm Reward và tham số học tăng cường n
 
 Khi mở app, các giá trị mặc định đã được cài sẵn cho lượt demo này.
 
-| Tham số | Giá trị |
-|---|---|
-| Grid size, map seed | 6 × 6, 42 |
-| Mật độ tường, số bẫy | 0.12, 3 |
-| Xác suất đúng hướng | 0.8; hai hướng vuông góc 0.1 mỗi hướng |
-| Kho báu / bẫy / ô thường | +10 / −50 / −1 |
-| Alpha / gamma / epsilon | 0.2 / 0.9 / 0.25 |
-| Episodes / max steps | 1500 / 120 |
-| Epsilon decay | Bật |
-| Training seed | 1042 = 42 + 1000 |
-| Simulation seed | 2042 = 42 + 2000 |
+| Tham số                  | Giá trị                                |
+| ------------------------ | -------------------------------------- |
+| Grid size, map seed      | 6 × 6, 42                              |
+| Mật độ tường, số bẫy     | 0.12, 3                                |
+| Xác suất đúng hướng      | 0.8; hai hướng vuông góc 0.1 mỗi hướng |
+| Kho báu / bẫy / ô thường | +10 / −50 / −1                         |
+| Alpha / gamma / epsilon  | 0.2 / 0.9 / 0.25                       |
+| Episodes / max steps     | 1500 / 120                             |
+| Epsilon decay            | Bật                                    |
+| Training seed            | 1042 = 42 + 1000                       |
+| Simulation seed          | 2042 = 42 + 2000                       |
 
 Bấm Train AI → tab MDP & Value/Policy → chọn s=(1,5), Left để thấy kho báu 80%, bẫy 10%, ô thường 10% → chọn heatmap VI và QL → tab Trò chơi, chọn Q-Learning, seed 2042, Tạo lượt mô phỏng → bấm Tiếp nhiều lần.
 
@@ -116,7 +114,7 @@ python run_experiments.py --episodes 1500 --output results_1500
 ```
 
 | File kết quả | Nội dung |
-|---|---|
+| --- | --- |
 | `summary.csv` | Bảng tổng hợp 3 gamma và 4 phương pháp |
 | `raw_results.csv` | 36 dòng kết quả từng gamma/map seed/phương pháp |
 | `q_learning_curve.csv` | Return, success, steps, epsilon của 4500 episode |
@@ -144,7 +142,6 @@ Kết quả kiểm thử khi đóng gói: 29/29 kiểm thử phần AI/MDP/hình
 Giữ: lưới 6–12, Start/Goal/trap/wall, MDP nhiễu, VI, QL, α/γ/ε/episode, value/policy, path/reward, convergence, 3 gamma, baseline, seed/test/CSV và hình minh chứng. Bỏ: cơ sở dữ liệu, quản lý/import test nhiều định dạng, song ngữ, báo cáo audit dài, CSS trang trí dư thừa, cache và môi trường ảo. Không làm Policy Iteration vì đề bài chỉ yêu cầu VI **hoặc** PI. Không thêm bẫy di động/reward shaping vì không bắt buộc.
 
 Tài liệu `PROJECT_SPEC.md` bản gốc còn ghi các yêu cầu chung như PEAS, phân loại môi trường, ví dụ transition, báo cáo DOCX và slide PPTX. Phần PEAS và lý thuyết được tóm tắt trong `GIAI_THICH_CODE.md`; ví dụ transition nằm trong CSV. ZIP này là **bản mã nguồn** và minh chứng, không thay thế báo cáo hoặc slide nộp riêng nếu giảng viên yêu cầu.
-
 
 ## 8. Thay đổi giao diện của bản UI
 

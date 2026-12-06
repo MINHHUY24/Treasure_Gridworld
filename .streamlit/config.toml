@@ -1,0 +1,8 @@
+# Giao dien mac dinh: chi doi mau sac, khong anh huong AI.
+[theme]
+base = "dark"
+primaryColor = "#2DD4BF"
+backgroundColor = "#0B1423"
+secondaryBackgroundColor = "#142338"
+textColor = "#E7EEF8"
+font = "sans serif"

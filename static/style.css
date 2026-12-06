@@ -1,0 +1,145 @@
+/* Chi trang tri giao dien Streamlit. Khong chua logic game hay AI. */
+:root {
+    --tg-surface: #122136;
+    --tg-border: #2a3b51;
+    --tg-muted: #a7b8cd;
+    --tg-gold: #f3c96c;
+    --tg-teal: #5eead4;
+}
+[data-testid="stAppViewContainer"] {
+    background: radial-gradient(ellipse at 80% 0%, #152b3d 0, #0b1423 48%);
+}
+[data-testid="stHeader"] { background: #0b1423; }
+[data-testid="stSidebar"] {
+    background: #111e30;
+    border-right: 1px solid var(--tg-border);
+}
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] { padding-top: .4rem; }
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .65rem; }
+[data-testid="stSidebar"] [data-testid="stForm"] { padding: .8rem; }
+[data-testid="stSidebar"] [data-testid="stNumberInput"] { margin-bottom: .15rem; }
+.block-container { max-width: 1480px; padding: 3.7rem 2rem 2rem; }
+[data-testid="stVerticalBlock"] { gap: .9rem; }
+h1, h2, h3 { letter-spacing: -.025em; }
+h2 { font-size: 1.48rem !important; }
+h3 { font-size: 1.16rem !important; }
+[data-testid="stCaptionContainer"] { color: var(--tg-muted); }
+[data-testid="stVerticalBlockBorderWrapper"] > div[style*="border"],
+[data-testid="stForm"] {
+    border-color: var(--tg-border) !important;
+    border-radius: 14px !important;
+}
+[data-testid="stTabs"] [role="tablist"] {
+    gap: .3rem; padding: .3rem; border-radius: 12px;
+    background: #101d2d; border: 1px solid var(--tg-border);
+    margin: .25rem 0 .55rem;
+}
+[data-testid="stTabs"] [role="tab"] {
+    padding: .6rem .9rem; border-radius: 8px; min-height: 2.65rem;
+    color: #b1c1d4; font-weight: 600; font-size: .9rem;
+}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+    background: #1b3d46; color: #8ef2de;
+}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] { display: none; }
+[data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button,
+[data-testid="stDownloadButton"] button {
+    border-radius: 9px; font-weight: 600; min-height: 2.6rem;
+}
+button[kind="primary"], button[data-testid="stBaseButton-primary"],
+button[data-testid="stBaseButton-primaryFormSubmit"] {
+    color: #092420 !important; background: #2dd4bf !important;
+    border-color: #2dd4bf !important;
+}
+button[kind="primary"] p, button[data-testid="stBaseButton-primary"] p,
+button[data-testid="stBaseButton-primaryFormSubmit"] p { color: #092420 !important; }
+button[kind="primary"]:hover, button[data-testid="stBaseButton-primary"]:hover,
+button[data-testid="stBaseButton-primaryFormSubmit"]:hover { background: #5eead4 !important; }
+[data-testid="stMetric"] {
+    border: 1px solid var(--tg-border); border-radius: 12px;
+    padding: .75rem .9rem; background: var(--tg-surface);
+}
+[data-testid="stMetricLabel"] { color: #b3c5d7; }
+[data-testid="stMetricValue"] { font-size: clamp(1.3rem, 2.1vw, 1.8rem); font-weight: 680; }
+[data-testid="stExpander"] details { border-color: var(--tg-border); border-radius: 9px; }
+[data-testid="stDataFrame"] { border-radius: 10px; overflow: hidden; }
+[data-testid="stImage"] img { border-radius: 10px; }
+/* Dau trang: nhan de ngan gon va trang thai huan luyen that. */
+.tg-hero {
+    border: 1px solid #34495e; border-radius: 16px;
+    background: linear-gradient(112deg, #172d41, #122337 65%, #29302d);
+    padding: 1.15rem 1.35rem; display: flex; justify-content: space-between;
+    align-items: center; gap: 1rem; flex-wrap: wrap;
+}
+.tg-kicker { color: #f3c96c; font-size: .72rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+.tg-hero-title { color: #f4f8ff; font-size: clamp(1.8rem, 3vw, 2.45rem); font-weight: 750; line-height: 1.12; margin: .36rem 0 .3rem; letter-spacing: -.04em; }
+.tg-hero-sub { color: #aec1d4; font-size: .85rem; }
+.tg-status { border-radius: 99px; padding: .38rem .72rem; font-size: .75rem; font-weight: 650; background: #263345; color: #cbd5e1; white-space: nowrap; }
+.tg-status.ready { background: #153d3a; border: 1px solid #28665c; color: #90f0d7; }
+.tg-status.ready::before { content: ''; display:inline-block; width:7px; height:7px; margin-right:7px; background:#55e6ba; border-radius:50%; vertical-align:1px; }
+.tg-config {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .65rem; width: 100%; padding-block: .85rem;
+}
+.tg-config > span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    gap: .15em .35em;
+    min-width: 0;
+    color:#c9d6e7; border:1px solid #2a3b51; background:#112034;
+    border-radius:10px; padding:.7rem .8rem; font-size:.86rem;
+    line-height:1.25; text-align:center;
+}
+.tg-config b { color:#f1f6fc; font-weight:650; }
+.tg-section { display:flex; align-items:center; gap:.65rem; margin-bottom:.05rem; }
+.tg-section-index { flex-shrink:0; display:grid; place-items:center; width:1.8rem; height:1.8rem; border-radius:7px; background:#1e3d43; color:#77e8d2; font-size:.72rem; font-weight:750; }
+.tg-section-title { color:#ecf3fc; font-size:1.12rem; font-weight:700; }
+.tg-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem .9rem;
+    padding: .5rem 0 .15rem;
+}
+.tg-legend-item { display:inline-flex; gap:.38rem; align-items:center; color:#bac9da; font-size:.77rem; white-space:nowrap; }
+.tg-swatch { width:.65rem; height:.65rem; border-radius:3px; display:inline-block; border:1px solid #ffffff30; }
+.tg-swatch.path { width:1.2rem; height:.18rem; border-radius:8px; border:0; }
+.tg-reward-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    margin-top: .3rem;
+    padding-bottom: .9rem;
+}
+.tg-reward { background:#152439; border:1px solid #2a3b51; border-radius:9px; padding:.6rem .7rem; }
+.tg-reward small { color:#a9bbd0; font-size:.7rem; display:block; }
+.tg-reward strong { font-size:1.1rem; font-variant-numeric:tabular-nums; }
+.tg-decision { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:.55rem; padding:.8rem; background:#17283c; border:1px solid #30485d; border-radius:10px; }
+.tg-decision small { display:block; font-size:.74rem; color:#b0c1d4; }
+.tg-decision strong { display:block; margin-top:.2rem; color:#f4f7fb; font-size:1rem; }
+.tg-decision-arrow { color:#76cbbb; font-weight:bold; }
+.tg-decision-meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.4rem; margin-top:.55rem; color:#b4c4d6; font-size:.78rem; }
+.tg-move-kind { font-weight:700; color:#79e0ca; }
+.tg-move-kind.slip { color:#f3c96c; }
+.tg-move-kind.stationary { color:#e4b5a0; }
+@media (max-width: 850px) {
+    .block-container { padding: 3.25rem .8rem 1.5rem; }
+    .tg-hero { padding: 1rem; }
+    .tg-config { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-testid="stTabs"] [role="tab"] { padding: .5rem .65rem; }
+}
+@media (min-width: 851px) and (max-width: 1180px) {
+    .tg-config { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Giu trang thai disabled de nut Het luot khong giong nut dang hoat dong. */
+button[kind="primary"]:disabled, button[data-testid="stBaseButton-primary"]:disabled,
+button[data-testid="stBaseButton-primaryFormSubmit"]:disabled {
+    background: #233347 !important; border-color: #34465a !important; color: #93a4b7 !important;
+    cursor: not-allowed;
+}
+button[kind="primary"]:disabled p, button[data-testid="stBaseButton-primary"]:disabled p,
+button[data-testid="stBaseButton-primaryFormSubmit"]:disabled p { color: #93a4b7 !important; }
